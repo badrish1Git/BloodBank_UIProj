@@ -1,0 +1,20 @@
+<h2>🩸 Create Order</h2>
+
+@if (inventory) {
+
+  <p><b>Blood Group:</b> {{ inventory.bloodGroup }}</p>
+  <p><b>Available:</b> {{ inventory.quantity }}</p>
+
+  <label>Quantity:</label>
+  <input type="number" [(ngModel)]="order.quantity" />
+
+  <br><br>
+
+  <label>Delivery Address:</label>
+  <input type="text" [(ngModel)]="order.address" />
+
+  <br><br>
+
+  <button (click)="submitOrder()">Submit Order</button>
+
+}

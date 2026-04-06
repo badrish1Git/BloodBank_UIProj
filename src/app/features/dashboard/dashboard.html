@@ -1,0 +1,34 @@
+<h2>🏠 Dashboard</h2>
+
+<p>Welcome User 👋</p>
+
+<div>
+  <button>🔍 Search Blood</button>
+  <button>📦 My Orders</button>
+</div>
+
+<hr>
+
+<h3>Available Blood Inventory</h3>
+
+<table border="1">
+  <tr>
+    <th>Inventory Id</th>
+    <th>Blood Group</th>
+    <th>Quantity</th>
+    <th>Last Updated</th>
+  </tr>
+
+@for (item of inventories; track $index) {
+  <tr>
+    <td>{{ item.inventoryId }}</td>
+    <td>{{ item.bloodGroup }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>{{ item.lastUpdated }}</td>
+    <td>
+      <button (click)="createOrder(item)">👉 Create Order</button>
+    </td>
+
+  </tr>
+}
+</table>

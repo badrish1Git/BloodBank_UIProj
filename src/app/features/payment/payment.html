@@ -1,0 +1,38 @@
+<h2>Payment Page</h2>
+
+<!-- Order Info -->
+<p><b>Order ID:</b> {{ orderId }}</p>
+
+<!-- Amount Input -->
+<div>
+  <label><b>Amount:</b></label><br>
+  <input 
+    type="number" 
+    [(ngModel)]="amount" 
+    placeholder="Enter amount"
+    min="1"
+    required
+  />
+</div>
+
+<br>
+
+<!-- Payment Method -->
+<div>
+  <label><b>Payment Method:</b></label><br>
+  <select [(ngModel)]="payment.paymentMethod" required>
+    <option value="">--Select Payment Method--</option>
+    <option value="UPI">UPI</option>
+    <option value="Card">Card</option>
+    <option value="NetBanking">Net Banking</option>
+  </select>
+</div>
+
+<br><br>
+
+<!-- Pay Button -->
+<button 
+  (click)="payNow()" 
+  [disabled]="!amount || !payment.paymentMethod">
+  Pay Now
+</button>
